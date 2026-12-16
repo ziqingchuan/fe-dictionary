@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "deployments": [
+    {
+      "slug": "visual-restoration-glossary",
+      "title": "视觉还原术语图鉴",
+      "base": "dist",
+      "entry": "index.html",
+      "glob": [
+        "**/*"
+      ],
+      "exclude": [],
+      "lastDeployedAt": "2026-12-02T11:47:45.386947+00:00",
+      "workId": 131784,
+      "baseVersionNo": 2
+    }
+  ]
+}

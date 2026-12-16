@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 亮色：米白纸感 + 淡彩莫兰迪 */
+    --c-paper: 250 247 241;
+    --c-surface: 255 255 255;
+    --c-ink: 58 55 51;
+    --c-ink-soft: 107 102 94;
+    --c-mist-blue: 169 192 214;
+    --c-mint: 180 210 194;
+    --c-apricot: 243 217 190;
+    --c-lotus: 234 199 203;
+    --c-warm-gray: 217 211 200;
+    --c-accent: 196 85 63;
+  }
+
+  /* 暗色：护眼暖黑纸面，色相与亮色保持一致，只压暗 */
+  .dark {
+    --c-paper: 28 26 23;
+    --c-surface: 43 40 35;
+    --c-ink: 232 226 214;
+    --c-ink-soft: 163 156 143;
+    --c-mist-blue: 110 134 160;
+    --c-mint: 111 143 126;
+    --c-apricot: 176 143 106;
+    --c-lotus: 168 127 134;
+    --c-warm-gray: 74 69 61;
+    --c-accent: 217 119 87;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--c-lotus));
+    color: rgb(var(--c-ink));
+  }
+}
+
+@layer components {
+  /* 细马克笔线稿 + 手绘感圆角 */
+  .sketch {
+    @apply border-[1.5px] border-ink;
+    border-radius: 12px 14px 11px 13px / 13px 11px 14px 12px;
+  }
+
+  .sketch-lg {
+    @apply border-[1.5px] border-ink;
+    border-radius: 18px 20px 16px 22px / 20px 16px 22px 18px;
+  }
+
+  /* 大色块用的夸张手绘圆角 */
+  .sketch-block {
+    @apply border-[1.5px] border-ink;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+
+  .code-block {
+    @apply overflow-x-auto whitespace-pre rounded-[8px] border-[1.5px] border-dashed border-warm-gray bg-surface/60 px-3 py-2 font-mono text-[12px] leading-[18px] text-ink;
+  }
+
+  /* 手绘风滑块：细线稿轨道 + 纸色圆点 */
+  .sketch-range {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 1.5px solid rgb(var(--c-ink));
+    border-radius: 999px;
+    background: rgb(var(--c-warm-gray) / 0.45);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .sketch-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 13px;
+    width: 13px;
+    border: 1.5px solid rgb(var(--c-ink));
+    border-radius: 50%;
+    background: rgb(var(--c-paper));
+    cursor: grab;
+  }
+
+  .sketch-range::-moz-range-thumb {
+    height: 13px;
+    width: 13px;
+    border: 1.5px solid rgb(var(--c-ink));
+    border-radius: 50%;
+    background: rgb(var(--c-paper));
+    cursor: grab;
+  }
+
+  .sketch-range:active::-webkit-slider-thumb {
+    background: rgb(var(--c-mist-blue));
+    cursor: grabbing;
+  }
+}
+
+/* 示意图里复用的几个基础动效，时长统一 150~200ms 档，缓动 ease-out */
+@keyframes atlas-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes atlas-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atlas-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes atlas-slide-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes atlas-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atlas-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes atlas-draw {
+  from {
+    stroke-dashoffset: 400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlas-slide-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(148px);
+  }
+}
+
+.anim-fade-in {
+  animation: atlas-fade-in 200ms ease-out both;
+}
+
+.anim-rise {
+  animation: atlas-rise 200ms ease-out both;
+}
+
+.anim-pop {
+  animation: atlas-pop 180ms ease-out both;
+}
+
+.anim-slide-left {
+  animation: atlas-slide-left 220ms ease-out both;
+}
+
+.anim-toast {
+  animation: atlas-toast 2.4s ease-out both;
+}
+
+.anim-grow {
+  transform-origin: bottom;
+  animation: atlas-grow 600ms ease-out both;
+}
+
+.anim-draw {
+  stroke-dasharray: 400;
+  animation: atlas-draw 1200ms ease-out both;
+}
+
+.anim-slide-right {
+  animation: atlas-slide-right 900ms both;
+}
+
+/* 滚动条：细线稿风格 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-warm-gray)) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-warm-gray));
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 搜索命中高亮：用杏色底，避免浏览器默认亮黄 */
+mark {
+  background: rgb(var(--c-apricot));
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* 移动端分类横向滚动时隐藏滚动条 */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 系统开了「减少动态效果」就关掉示意图里的动画，图鉴自己也要遵守这条 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-in,
+  .anim-rise,
+  .anim-pop,
+  .anim-slide-left,
+  .anim-toast,
+  .anim-grow,
+  .anim-draw,
+  .anim-slide-right {
+    animation: none !important;
+  }
+}
